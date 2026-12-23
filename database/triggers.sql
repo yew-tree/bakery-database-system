@@ -19,8 +19,8 @@ END //
 DELIMITER ;
 
 -- Insert Ex:
-INSERT INTO sales (sale_id, prod_code, sale_date, sale_quantity)
-VALUES (1001, 1, '2026-11-24', -4);
+-- INSERT INTO sales (sale_id, prod_code, sale_date, sale_quantity)
+-- VALUES (1001, 1, '2026-11-24', -4);
 
 -- This record will be rejected because -4 is an invalid sale quantity.
 
@@ -36,16 +36,16 @@ CREATE TRIGGER trg_price_update
 BEGIN
   IF NOT (NEW.prod_price <=> OLD.prod_price) THEN
     SIGNAL SQLSTATE '45000'
-    SET MESSAGE_TEXT = 'Product prices cannot be changes.';
+    SET MESSAGE_TEXT = 'Product prices cannot be changed.';
   END IF;
 END //
 
 DELIMITER ;
 
 -- Update Ex:
-UPDATE products
-SET prod_price = 5.99
-WHERE prod_code = 1;
+-- UPDATE products
+-- SET prod_price = 5.99
+-- WHERE prod_code = 1;
 
 -- Delete:
 -- Should enforce any products that have existing sales. Helps maintain data consistency.
@@ -70,11 +70,11 @@ END //
 DELIMITER ;
 
 -- Delete Ex:
-DELETE FROM products
-WHERE prod_code = 1;
+-- DELETE FROM products
+-- WHERE prod_code = 1;
 
 -- Delete - deleting sales
--- Should prevent deleting any sales that are refering to any event. 
+-- Should prevent deleting any sales that are referring to any event. 
 -- Input is the sale record thats being deleted, and output is a message that's returned when a sale record deletion is rejected because it references an event.
 
 DELIMITER //
@@ -96,5 +96,5 @@ END //
 DELIMITER ;
 
 -- Delete - Sale Ex:
-DELETE FROM sales
-WHERE sale_id = 1;
+-- DELETE FROM sales
+-- WHERE sale_id = 1;

@@ -1,7 +1,6 @@
---SQL QUERIES--
+-- Sales analysis
 
---What product was the best seller over a month?
--- 1. best selling product for each month
+-- 1. What was the best-selling product each month?
 SELECT current_product.sale_year, current_product.sale_month, current_product.prod_name,
        current_product.units_sold, current_product.revenue
 FROM (
@@ -28,37 +27,7 @@ JOIN (
 ORDER BY current_product.sale_year, current_product.sale_month;
 
 
---  2. How do one day event sales compare to the average of that day’s month? Day of week?
-SELECT event_totals.event_name, event_totals.event_day, event_totals.weekday,
-       event_totals.event_sales, month_averages.month_average,
-       event_totals.event_sales - month_averages.month_average AS difference
-FROM (
-    SELECT events.event_name, DATE(events.start_date) AS event_day, DAYNAME(events.start_date) AS weekday,
-           SUM(sales.sale_quantity * products.prod_price) AS event_sales
-    FROM events
-    JOIN sales ON events.event_id = sales.event_id
-    JOIN products ON sales.prod_code = products.prod_code
-    WHERE DATE(events.start_date) = DATE(events.end_date)
-    GROUP BY events.event_id, events.event_name, events.start_date
-) AS event_totals
-JOIN (
-    SELECT YEAR(sale_date) AS sale_year, MONTH(sale_date) AS sale_month,
-           ROUND(AVG(day_total), 2) AS month_average
-    FROM (
-        SELECT sales.sale_date, SUM(sales.sale_quantity * products.prod_price) AS day_total
-        FROM sales
-        JOIN products ON sales.prod_code = products.prod_code
-        GROUP BY sales.sale_date
-    ) AS daily_sales
-    GROUP BY YEAR(sale_date), MONTH(sale_date)
-) AS month_averages
-  ON YEAR(event_totals.event_day) = month_averages.sale_year
- AND MONTH(event_totals.event_day) = month_averages.sale_month
-ORDER BY event_totals.event_day;
-
-
--- 3. Based on a product’s category, what are the most popular/least popular products
-     
+-- 2. What are the most and least popular products in each category?
 SELECT product_totals.category_name, product_totals.prod_name, product_totals.units_sold,
        CASE WHEN product_totals.units_sold = category_limits.most_sold
             THEN 'Most popular' ELSE 'Least popular' END AS popularity
@@ -86,25 +55,13 @@ WHERE product_totals.units_sold = category_limits.most_sold
 ORDER BY product_totals.category_name, product_totals.units_sold DESC;
 
 
--- 4. How many school events comparend to community events
-
-SELECT CASE WHEN schools_events.event_id IS NOT NULL THEN 'School' ELSE 'Community' END AS event_type,
-       COUNT(DISTINCT events.event_id) AS number_of_events,
-       SUM(sales.sale_quantity * products.prod_price) AS total_sales,
-       ROUND(SUM(sales.sale_quantity * products.prod_price) / COUNT(DISTINCT events.event_id), 2) AS average_per_event
-FROM events
-JOIN sales ON events.event_id = sales.event_id
-JOIN products ON sales.prod_code = products.prod_code
-LEFT JOIN schools_events ON events.event_id = schools_events.event_id
-GROUP BY event_type;
-
---  5. Which products were never sold
+-- 3. Which products were never sold?
 SELECT products.prod_code, products.prod_name, products.prod_price
 FROM products
 WHERE products.prod_code NOT IN (SELECT sales.prod_code FROM sales);
 
 
--- 6. What are the total sales per year? 
+-- 4. What are the total sales per year?
 SELECT YEAR(sales.sale_date) AS sale_year,
        COUNT(DISTINCT sales.sale_date) AS days_with_sales,
        SUM(sales.sale_quantity) AS units_sold,
@@ -113,17 +70,3 @@ FROM sales
 JOIN products ON sales.prod_code = products.prod_code
 GROUP BY YEAR(sales.sale_date)
 ORDER BY sale_year;
-
-
--- 7. What event made the most money?
-
-SELECT events.event_name, DATE(events.start_date) AS event_day, events.city,
-       SUM(sales.sale_quantity * products.prod_price) AS total_sales
-FROM events
-JOIN sales ON events.event_id = sales.event_id
-JOIN products ON sales.prod_code = products.prod_code
-GROUP BY events.event_id, events.event_name, events.start_date, events.city
-ORDER BY total_sales DESC
-LIMIT 1;
-
-
