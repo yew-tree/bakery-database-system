@@ -1,67 +1,60 @@
 
-<h1 align="center">Bakery Database System</h1>
-
-<p align="center">
-  Relational Database Engineering & Data Analytics
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white"/>
-  <img src="https://img.shields.io/badge/SQL-475569?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Database_Design-2563EB?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Data_Analytics-047857?style=for-the-badge"/>
-</p>
+# Bakery Database System
 
 ## Overview
 
-A relational database system designed to manage bakery operations, automate database processes, and analyze transactional data to support business decisions.
+The Bakery Database System is a relational database developed using MySQL to manage bakery operations, organize transactional data, and support business analytics.
 
-## Technical Features
+The project focuses on designing a structured and maintainable database that captures relationships between products, sales transactions, categories, and events. Through database automation and analytical SQL queries, the system provides a foundation for evaluating business performance and supporting data-driven decisions.
 
-### Database Engineering
+## Database Engineering
 
-- Relational schema design and normalization
-- Entity relationship modeling
+The database was developed through a structured design process involving requirements analysis, conceptual data modeling, relational schema development, and implementation.
+
+Key technical components include:
+
+- Relational database design and normalization
+- Entity relationship modeling and business rules
 - Primary and foreign key constraints
+- Database integrity and consistency
 - Triggers, stored procedures, and views
 
-### Data Analytics
+## Data Analytics
+
+The analytical component focuses on extracting meaningful information from transactional data using SQL. Queries are designed to evaluate business activity, identify performance patterns, and summarize operational information.
+
+Analytical applications include:
 
 - Sales and revenue analysis
-- Product performance analysis
-- Event performance comparisons
-- SQL joins, aggregations, and subqueries
+- Product performance evaluation
+- Event-based sales comparisons
+- Data aggregation and business reporting
 
-## System Architecture
+## Technologies
 
-```mermaid
-flowchart TD
-    A[Business Data] --> B[MySQL Database]
-    B --> C[Database Automation]
-    B --> D[SQL Analytics]
-    C --> E[Business Insights]
-    D --> E
-```
+| Technology | Purpose |
+|------------|---------|
+| MySQL | Relational database management |
+| SQL | Database implementation and analytics |
+| MySQL Workbench | Database modeling and administration |
+| Git & GitHub | Version control and collaboration |
 
 ## Repository Structure
 
 ```text
-database/    Schema and automation
+database/    Schema and database automation
 queries/     Analytical SQL queries
 data/        Sample datasets
-docs/        Database documentation
+docs/        Technical documentation
 archive/     Original development scripts
 ```
 
 ## Future Development
 
-- Python and MySQL integration
-- Exploratory data analysis
-- Business intelligence dashboards
-- Query performance optimization
+Future extensions will focus on integrating Python for exploratory data analysis, developing business intelligence dashboards, and evaluating database query performance.
 
-## Contributors
+## Acknowledgments
 
-Developed collaboratively at the University of Texas at San Antonio as part of CS 3743.
+Originally developed as a collaborative project for CS 3743 at the University of Texas at San Antonio.
 
 Original contributor attribution and commit history are preserved.
